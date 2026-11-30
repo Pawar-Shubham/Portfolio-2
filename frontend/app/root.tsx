@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import { getSiteOrigin } from "@/lib/site-origin.server";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PageTransitionProvider } from "@/components/page-transition";
 import "./index.css";
 
 export const links: Route.LinksFunction = () => [
@@ -52,9 +53,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <PageTransitionProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </PageTransitionProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

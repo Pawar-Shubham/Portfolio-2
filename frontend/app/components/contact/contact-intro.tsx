@@ -3,17 +3,17 @@ import { profile } from "@/data/team";
 export function ContactIntro() {
   return (
     <div>
-      <p className="eyebrow" style={{ marginBottom: "1rem" }}>
+      <p className="eyebrow animate-in" style={{ marginBottom: "1rem" }}>
         Get in Touch
       </p>
       <h1
-        className="display display-md"
+        className="display display-md animate-in animate-delay-1"
         style={{ marginBottom: "1.5rem" }}
       >
         Let&apos;s Work Together
       </h1>
       <p
-        className="body-lg"
+        className="body-lg animate-in animate-delay-2"
         style={{ marginBottom: "2rem", maxWidth: "480px" }}
       >
         Have a project that needs AI? I&apos;d love to hear about it.

@@ -5,16 +5,16 @@ export function PrivacyContent() {
       style={{ paddingTop: "calc(64px + clamp(2rem, 4vw, 4rem))" }}
     >
       <div className="container" style={{ maxWidth: "800px" }}>
-        <p className="eyebrow" style={{ marginBottom: "1rem" }}>
+        <p className="eyebrow animate-in" style={{ marginBottom: "1rem" }}>
           Legal
         </p>
         <h1
-          className="display display-md"
+          className="display display-md animate-in animate-delay-1"
           style={{ marginBottom: "0.5rem" }}
         >
           Privacy Policy
         </h1>
-        <p className="body-sm" style={{ color: "var(--color-muted)", marginBottom: "3rem" }}>
+        <p className="body-sm animate-in animate-delay-2" style={{ color: "var(--color-muted)", marginBottom: "3rem" }}>
           Version 2026-10 &middot; Last updated October 2026
         </p>
 

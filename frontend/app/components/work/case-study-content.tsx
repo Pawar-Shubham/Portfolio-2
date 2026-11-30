@@ -13,6 +13,7 @@ export function CaseStudyContent({ project, nextProject }: Props) {
         <div className="container">
           <Link
             to="/"
+            className="animate-in"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -28,11 +29,12 @@ export function CaseStudyContent({ project, nextProject }: Props) {
             &larr; All Projects
           </Link>
 
-          <h1 className="display display-xl" style={{ marginBottom: "1rem" }}>
+          <h1 className="display display-xl animate-in animate-delay-1" style={{ marginBottom: "1rem" }}>
             {project.name}
           </h1>
 
           <div
+            className="animate-in animate-delay-2"
             style={{
               display: "flex",
               gap: "2rem",
@@ -46,13 +48,14 @@ export function CaseStudyContent({ project, nextProject }: Props) {
           </div>
 
           <p
-            className="body-lg"
+            className="body-lg animate-in animate-delay-3"
             style={{ maxWidth: "700px", marginBottom: "1.5rem" }}
           >
             {project.headline}
           </p>
 
           <div
+            className="animate-in animate-delay-4"
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -70,7 +73,7 @@ export function CaseStudyContent({ project, nextProject }: Props) {
           <img
             src={project.image}
             alt={project.alt}
-            className="case-study-cover"
+            className="case-study-cover animate-in animate-delay-4"
           />
         </div>
       </section>

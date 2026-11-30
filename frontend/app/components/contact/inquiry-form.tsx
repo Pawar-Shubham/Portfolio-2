@@ -81,6 +81,7 @@ export function InquiryForm() {
 
   return (
     <fetcher.Form
+      className="animate-in animate-delay-2"
       method="post"
       onSubmit={handleSubmit}
       noValidate

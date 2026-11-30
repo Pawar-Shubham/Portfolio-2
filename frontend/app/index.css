@@ -204,11 +204,7 @@
 }
 
 [data-theme="dark"] .halo-graphic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--color-cream);
+  content: none;
 }
 
 @keyframes halo-spin {
@@ -387,6 +383,93 @@ html[data-theme-transitioning] *,
 html[data-theme-transitioning] *::before,
 html[data-theme-transitioning] *::after {
   transition-duration: 0.4s !important;
+}
+
+/* --- Page Transition Columns --- */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  pointer-events: none;
+}
+
+.page-curtain-col {
+  flex: 1 0 calc(100% / 7 + 2px);
+  margin-left: -1px;
+  height: 100%;
+  background: #0a0a0a;
+  will-change: transform;
+  transform: translateY(-100%);
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  animation-fill-mode: forwards;
+}
+
+.page-curtain-col--enter {
+  animation-name: col-in;
+}
+
+.page-curtain-col--exit {
+  animation-name: col-out;
+  transform: translateY(0);
+}
+
+.page-curtain--ltr .page-curtain-col {
+  animation-delay: calc(var(--col-i) * 60ms);
+}
+
+.page-curtain--rtl .page-curtain-col {
+  animation-delay: calc((6 - var(--col-i)) * 60ms);
+}
+
+@keyframes col-in {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes col-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+.page-curtain-label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #faf8f4;
+  opacity: 0;
+  animation: label-in 300ms ease 400ms forwards, label-out 300ms ease 1200ms forwards;
+}
+
+@keyframes label-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes label-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.04); }
+}
+
+[data-theme="dark"] .page-curtain-col {
+  background: linear-gradient(
+    180deg,
+    #79FDF9 0%,
+    #03EDF4 25%,
+    #03CDFF 50%,
+    #2368FB 75%,
+    #5A32FC 100%
+  );
+}
+
+[data-theme="dark"] .page-curtain-label {
+  color: #080818;
+  -webkit-text-fill-color: #080818;
 }
 
 /* --- Reset & Base --- */
@@ -908,8 +991,19 @@ ol {
   height: clamp(200px, 30vw, 400px);
   border: clamp(8px, 1.5vw, 16px) solid var(--color-blue);
   border-radius: 50%;
-  transform: rotate(15deg);
   flex-shrink: 0;
+  position: relative;
+}
+
+.halo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
 }
 
 /* --- Hover Arrow --- */
