@@ -43,7 +43,9 @@
   --color-muted-soft: #4a5a7a;
   --color-muted-border: #1a2848;
 
-  --neon-gradient: linear-gradient(90deg, #79FDF9, #03EDF4, #03CDFF, #2368FB, #5A32FC);
+  --mx: 50;
+  --my: 50;
+  --neon-gradient: linear-gradient(135deg, #79FDF9, #03EDF4, #03CDFF, #2368FB, #5A32FC);
   --neon-gradient-v: linear-gradient(180deg, #79FDF9, #03EDF4, #03CDFF, #2368FB, #5A32FC);
   --neon-gradient-d: linear-gradient(135deg, #79FDF9, #03EDF4, #03CDFF, #2368FB, #5A32FC);
 
@@ -64,15 +66,23 @@
 [data-theme="dark"] .process-title,
 [data-theme="dark"] .timeline-role {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Gradient borders: cards, tags, chips, inputs --- */
 [data-theme="dark"] .card {
   border: 1px solid transparent;
-  border-image: var(--neon-gradient-d) 1;
+  background:
+    linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
+    var(--neon-gradient-d) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
+  transition: background-position 0.1s ease-out, box-shadow 0.2s;
 }
 
 [data-theme="dark"] .card:hover {
@@ -80,40 +90,61 @@
 }
 
 [data-theme="dark"] .tag-blue {
-  background: rgba(3, 205, 255, 0.06);
   border: 1px solid transparent;
-  border-image: var(--neon-gradient) 1;
+  background:
+    linear-gradient(rgba(3, 205, 255, 0.06), rgba(3, 205, 255, 0.06)) padding-box,
+    var(--neon-gradient) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #79FDF9;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .chip input:checked + label {
-  background: rgba(3, 205, 255, 0.08);
   border: 1px solid transparent;
-  border-image: var(--neon-gradient) 1;
+  background:
+    linear-gradient(rgba(3, 205, 255, 0.08), rgba(3, 205, 255, 0.08)) padding-box,
+    var(--neon-gradient) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #79FDF9;
   box-shadow: 3px 3px 0 #5A32FC;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .form-input:focus,
 [data-theme="dark"] .form-textarea:focus,
 [data-theme="dark"] .form-select:focus {
-  border-color: transparent;
-  border-image: var(--neon-gradient) 1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
+    var(--neon-gradient) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   box-shadow: 3px 3px 0 #5A32FC;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .case-study-cover {
   border: 1px solid transparent;
-  border-image: var(--neon-gradient-d) 1;
+  background:
+    linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
+    var(--neon-gradient-d) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   box-shadow: 5px 5px 0 #5A32FC;
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Gradient backgrounds: buttons, filters, hover arrow --- */
 [data-theme="dark"] .btn-blue {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   border-color: transparent;
   color: #080818;
   box-shadow: 5px 5px 0 #5A32FC;
+  transition: background-position 0.1s ease-out, box-shadow 0.2s;
 }
 
 [data-theme="dark"] .btn-blue:hover {
@@ -127,13 +158,19 @@
 [data-theme="dark"] .filter-btn:hover,
 [data-theme="dark"] .filter-btn.active {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #080818;
   border-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .hover-arrow {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #080818;
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Gradient on circular elements (border trick) --- */
@@ -142,8 +179,11 @@
   background:
     linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
     var(--neon-gradient-d) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #03CDFF;
   box-shadow: 5px 5px 0 #5A32FC;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .halo-graphic {
@@ -179,21 +219,32 @@
 [data-theme="dark"] .site-nav a:hover,
 [data-theme="dark"] .site-nav a[aria-current="page"] {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .site-nav a::after {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Outline buttons --- */
 [data-theme="dark"] .btn-outline-cream {
   color: #79FDF9;
-  border-color: transparent;
-  border-image: var(--neon-gradient) 1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
+    var(--neon-gradient) border-box;
+  background-size: 100% 100%, 400% 400%;
+  background-position: 0 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
   box-shadow: 5px 5px 0 #5A32FC;
+  transition: background-position 0.1s ease-out, box-shadow 0.2s;
 }
 
 [data-theme="dark"] .btn-outline-cream:hover {
@@ -203,12 +254,18 @@
 /* --- Band sections --- */
 [data-theme="dark"] .band-blue {
   background: linear-gradient(135deg, rgba(90,50,252,0.08), #0c0c28 50%, rgba(3,205,255,0.08));
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #e0f0ff;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .band-soft-blue {
   background: linear-gradient(135deg, rgba(90,50,252,0.08), #0c0c28 50%, rgba(3,205,255,0.08));
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   color: #e0f0ff;
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Scrollbar, selection --- */
@@ -239,16 +296,22 @@
 
 [data-theme="dark"] .next-project:hover .next-project-name {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .site-footer-links a:hover {
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 [data-theme="dark"] .consent-group a {
@@ -258,9 +321,12 @@
 [data-theme="dark"] .clients-grid li {
   border-color: #1a2848;
   background: var(--neon-gradient);
+  background-size: 400% 400%;
+  background-position: calc(var(--mx) * 1%) calc(var(--my) * 1%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-position 0.1s ease-out;
 }
 
 /* --- Form states --- */
