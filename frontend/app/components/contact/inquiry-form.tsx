@@ -72,8 +72,11 @@ export function InquiryForm() {
 
   if (result?.ok) {
     return (
-      <div className="form-success">
-        <h3>Message Sent!</h3>
+      <div className="form-success" role="status">
+        <p className="code">
+          <span className="k">200</span> <span className="c">// OK</span>
+        </p>
+        <h3 className="h h-md">Message sent.</h3>
         <p>Thanks for reaching out. I&apos;ll get back to you within 48 hours.</p>
       </div>
     );
@@ -81,14 +84,13 @@ export function InquiryForm() {
 
   return (
     <fetcher.Form
-      className="animate-in animate-delay-2"
+      className="form animate-in animate-delay-2"
       method="post"
       onSubmit={handleSubmit}
       noValidate
-      style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}
     >
       {result?.error && (
-        <div className="form-alert">{result.error}</div>
+        <div className="form-alert" role="alert">{result.error}</div>
       )}
 
       <div className="form-group">
@@ -160,13 +162,7 @@ export function InquiryForm() {
         ))}
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "1.5rem",
-        }}
-      >
+      <div className="form-row">
         <div className="form-group">
           <label htmlFor="budget" className="form-label">
             Budget *
@@ -253,7 +249,7 @@ export function InquiryForm() {
         </label>
       </div>
       {errors.consent && (
-        <p className="form-error" style={{ marginTop: "-0.5rem" }}>
+        <p className="form-error">
           {errors.consent}
         </p>
       )}
@@ -271,9 +267,11 @@ export function InquiryForm() {
         />
       </div>
 
-      <button type="submit" className="btn btn-blue" disabled={isSubmitting}>
-        {isSubmitting ? "Sending..." : "Send Message"}
-      </button>
+      <div>
+        <button type="submit" className="btn btn-solid" disabled={isSubmitting}>
+          <span className="roll">{isSubmitting ? "Sending..." : "Send message"}</span>
+        </button>
+      </div>
     </fetcher.Form>
   );
 }

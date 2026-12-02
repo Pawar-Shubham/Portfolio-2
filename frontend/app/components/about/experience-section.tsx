@@ -2,35 +2,36 @@ import { experience } from "@/data/team";
 
 export function ExperienceSection() {
   return (
-    <section className="section">
+    <section id="experience" className="section">
       <div className="container">
-        <p className="eyebrow" style={{ marginBottom: "1rem" }}>
-          Experience Log
-        </p>
-        <h2
-          className="display display-sm"
-          style={{ marginBottom: "clamp(2rem, 4vw, 3rem)" }}
-        >
-          Where I&apos;ve Worked
-        </h2>
-        <div className="timeline">
-          {experience.map((exp) => (
-            <div key={exp.company} className="timeline-item">
-              <div className="timeline-marker-wrap">
-                <span
-                  className={`timeline-dot${exp.current ? " timeline-dot--active" : ""}`}
-                />
-                <span className="timeline-line" />
-              </div>
-              <div className="timeline-content">
-                <p className="timeline-period">{exp.period}</p>
-                <h3 className="timeline-role">{exp.role}</h3>
-                <p className="timeline-company">{exp.company}</p>
-                <p className="timeline-description">{exp.description}</p>
-              </div>
-            </div>
-          ))}
+        <div className="section-head">
+          <div className="section-title">
+            <p className="label">[Experience]</p>
+            <h2 className="h h-xl">Where I&apos;ve worked</h2>
+          </div>
+          <p className="code">
+            <span className="c">// git log --author=shubham</span>
+          </p>
         </div>
+        <ol className="xp-list">
+          {experience.map((exp) => (
+            <li key={exp.company} className="xp-row">
+              <div className="xp-period">
+                <span className="code">{exp.period}</span>
+                {exp.current && <span className="xp-now label">Now</span>}
+              </div>
+              <div>
+                <h3 className="h h-sm">{exp.role}</h3>
+                <p className="xp-company">
+                  {exp.company} · <span className="muted">{exp.location}</span>
+                </p>
+              </div>
+              <p className="body-sm" style={{ color: "var(--ink-2)" }}>
+                {exp.description}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

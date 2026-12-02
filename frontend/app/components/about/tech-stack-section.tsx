@@ -1,26 +1,36 @@
 import { techStack } from "@/data/team";
 
+// Split on commas that are not inside parentheses.
+const split = (items: string) => items.split(/,\s*(?![^()]*\))/).filter(Boolean);
+
 export function TechStackSection() {
   return (
-    <section className="section">
+    <section id="stack" className="section">
       <div className="container">
-        <p className="eyebrow" style={{ marginBottom: "1rem" }}>
-          Technical Stack
-        </p>
-        <h2
-          className="display display-sm"
-          style={{ marginBottom: "clamp(2rem, 4vw, 3rem)" }}
-        >
-          Tools &amp; Tech
-        </h2>
-        <div className="stack-grid">
+        <div className="section-head">
+          <div className="section-title">
+            <p className="label">[Stack]</p>
+            <h2 className="h h-xl">Tools &amp; tech</h2>
+          </div>
+          <p className="code">
+            <span className="k">import</span> * <span className="k">as</span> stack{" "}
+            <span className="k">from</span> <span className="s">&quot;./daily-drivers&quot;</span>;
+          </p>
+        </div>
+        <dl className="stack-list">
           {Object.entries(techStack).map(([category, items]) => (
-            <div key={category}>
-              <p className="stack-category">{category}</p>
-              <p className="stack-items">{items}</p>
+            <div key={category} className="stack-row">
+              <dt className="label">{category}</dt>
+              <dd className="chips">
+                {split(items).map((item) => (
+                  <span key={item} className="chip-tag">
+                    {item}
+                  </span>
+                ))}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

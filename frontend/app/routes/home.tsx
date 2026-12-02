@@ -2,9 +2,9 @@ import type { Route } from "./+types/home";
 import { seo, jsonLdScript } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { PortfolioGrid } from "@/components/home/portfolio-grid";
-import { StudioIntro } from "@/components/home/studio-intro";
-import { SelectedClients } from "@/components/home/selected-clients";
-import { CtaBand } from "@/components/home/cta-band";
+import { LabSection } from "@/components/home/lab-section";
+import { SkillsSection } from "@/components/home/skills-section";
+import { ZonesSection } from "@/components/home/zones-section";
 
 export function meta({ matches }: Route.MetaArgs) {
   const origin =
@@ -34,9 +34,9 @@ export default function Home() {
     <main>
       <Hero />
       <PortfolioGrid />
-      <StudioIntro />
-      <SelectedClients />
-      <CtaBand />
+      <LabSection />
+      <SkillsSection />
+      <ZonesSection />
     </main>
   );
 }

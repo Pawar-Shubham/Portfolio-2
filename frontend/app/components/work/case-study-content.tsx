@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import type { Project } from "@/data/projects";
+import { TLink } from "@/components/t-link";
 
 interface Props {
   project: Project;
@@ -9,140 +9,86 @@ interface Props {
 export function CaseStudyContent({ project, nextProject }: Props) {
   return (
     <>
-      <section className="case-study-header section-sm">
+      <section className="section-sm page-top dot-grid">
         <div className="container">
-          <Link
-            to="/"
-            className="animate-in"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              fontSize: "13px",
-              fontWeight: 600,
-              textTransform: "uppercase",
-              letterSpacing: "0.5px",
-              marginBottom: "2rem",
-              color: "var(--color-muted)",
-            }}
-          >
-            &larr; All Projects
-          </Link>
+          <TLink to="/work" className="back-link label link-red animate-in">
+            &lt;&lt; All projects
+          </TLink>
 
-          <h1 className="display display-xl animate-in animate-delay-1" style={{ marginBottom: "1rem" }}>
-            {project.name}
-          </h1>
-
-          <div
-            className="animate-in animate-delay-2"
-            style={{
-              display: "flex",
-              gap: "2rem",
-              flexWrap: "wrap",
-              alignItems: "center",
-              marginBottom: "1.5rem",
-            }}
-          >
-            <span className="eyebrow">{project.year}</span>
-            <span className="eyebrow">{project.industry}</span>
+          <div className="case-head">
+            <div className="section-title">
+              <p className="code animate-in">
+                <span className="c">// case study</span> {project.slug}
+              </p>
+              <h1 className="h h-xxl animate-in animate-delay-1">{project.name}</h1>
+              <p className="body-lg animate-in animate-delay-2" style={{ maxWidth: "44rem", color: "var(--ink-2)" }}>
+                {project.headline}
+              </p>
+            </div>
+            <dl className="spec animate-in animate-delay-3">
+              <dt>Year</dt>
+              <dd>{project.year}</dd>
+              <dt>Industry</dt>
+              <dd>{project.industry}</dd>
+              <dt>Fields</dt>
+              <dd>{project.categories.join(" · ")}</dd>
+            </dl>
           </div>
 
-          <p
-            className="body-lg animate-in animate-delay-3"
-            style={{ maxWidth: "700px", marginBottom: "1.5rem" }}
-          >
-            {project.headline}
-          </p>
-
-          <div
-            className="animate-in animate-delay-4"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.5rem",
-              marginBottom: "clamp(2rem, 4vw, 3rem)",
-            }}
-          >
-            {project.categories.map((cat) => (
-              <span key={cat} className="tag tag-blue">
-                {cat}
-              </span>
-            ))}
-          </div>
-
-          <img
-            src={project.image}
-            alt={project.alt}
-            className="case-study-cover animate-in animate-delay-4"
-          />
+          <figure className="case-cover brackets animate-in animate-delay-4">
+            <img src={project.image} alt={project.alt} />
+          </figure>
         </div>
       </section>
 
       <section className="section">
-        <div className="container">
-          <div className="case-study-story">
-            <div>
-              <p
-                className="eyebrow"
-                style={{ color: "var(--color-blue)", marginBottom: "1rem" }}
-              >
-                The Challenge
-              </p>
-              <p className="body-lg">{project.challenge}</p>
-            </div>
-            <div>
-              <p
-                className="eyebrow"
-                style={{ color: "var(--color-blue)", marginBottom: "1rem" }}
-              >
-                The Approach
-              </p>
-              <p className="body-lg">{project.idea}</p>
-            </div>
+        <div className="container split">
+          <div className="section-title">
+            <p className="label accent">[01] The challenge</p>
+            <p className="body-lg" style={{ color: "var(--ink-2)" }}>
+              {project.challenge}
+            </p>
+          </div>
+          <div className="section-title">
+            <p className="label accent-blue">[02] The approach</p>
+            <p className="body-lg" style={{ color: "var(--ink-2)" }}>
+              {project.idea}
+            </p>
           </div>
         </div>
       </section>
 
       <section className="section-sm">
-        <div className="container">
-          <p className="eyebrow" style={{ marginBottom: "1.5rem" }}>
-            Deliverables
-          </p>
-          <div style={{ maxWidth: "600px" }}>
+        <div className="container split">
+          <div className="section-title">
+            <p className="label">[Deliverables]</p>
+            <h2 className="h h-lg">What shipped</h2>
+          </div>
+          <ol className="index-list">
             {project.deliverables.map((d, i) => (
-              <div key={i} className="deliverable-item">
-                <span className="deliverable-number">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{d}</span>
-              </div>
+              <li key={d} className="index-row">
+                <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="h h-xs">{d}</span>
+                <span className="index-side" />
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       <section className="section-sm">
         <div className="container">
-          <Link
-            to={`/work/${nextProject.slug}`}
-            className="next-project"
-            style={{ textDecoration: "none" }}
-          >
-            <div>
-              <p className="next-project-label">Next Project</p>
-              <h2 className="next-project-name">{nextProject.name}</h2>
+          <TLink to={`/work/${nextProject.slug}`} className="next-project">
+            <div className="section-title">
+              <p className="code">
+                <span className="c">// next project</span>
+              </p>
+              <h2 className="h h-xl">{nextProject.name}</h2>
             </div>
-            <span
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 800,
-                fontSize: "32px",
-                color: "var(--color-blue)",
-              }}
-            >
-              &rarr;
+            <span className="next-arrow" aria-hidden="true">
+              &gt;&gt;
             </span>
-          </Link>
+          </TLink>
         </div>
       </section>
     </>

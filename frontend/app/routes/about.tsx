@@ -1,12 +1,9 @@
 import type { Route } from "./+types/about";
 import { seo, jsonLdScript } from "@/lib/seo";
 import { StorySection } from "@/components/about/story-section";
-import { ExperienceSection } from "@/components/about/experience-section";
-import { TechStackSection } from "@/components/about/tech-stack-section";
-import { ProcessSection } from "@/components/about/process-section";
+import { SkillsSection } from "@/components/home/skills-section";
 import { EducationSection } from "@/components/about/education-section";
 import { SelectedClients } from "@/components/home/selected-clients";
-import { CtaBand } from "@/components/home/cta-band";
 
 export function meta({ matches }: Route.MetaArgs) {
   const origin =
@@ -41,12 +38,9 @@ export default function About() {
   return (
     <main>
       <StorySection />
-      <ExperienceSection />
-      <TechStackSection />
-      <ProcessSection />
+      <SkillsSection showLink={false} />
       <EducationSection />
       <SelectedClients />
-      <CtaBand />
     </main>
   );
 }

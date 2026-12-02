@@ -12,6 +12,7 @@ import { getSiteOrigin } from "@/lib/site-origin.server";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageTransitionProvider } from "@/components/page-transition";
+import { A11yPanel } from "@/components/a11y-panel";
 import "./index.css";
 
 export const links: Route.LinksFunction = () => [
@@ -20,6 +21,10 @@ export const links: Route.LinksFunction = () => [
     rel: "preconnect",
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
+  },
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap",
   },
   {
     rel: "icon",
@@ -46,7 +51,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark")}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){document.documentElement.setAttribute("data-theme","light")}})();(function(){var r,d=document.documentElement;d.addEventListener("mousemove",function(e){if(!r){r=requestAnimationFrame(function(){d.style.setProperty("--mx",Math.round(e.clientX/innerWidth*100));d.style.setProperty("--my",Math.round(e.clientY/innerHeight*100));r=0})}})})()`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark")}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){document.documentElement.setAttribute("data-theme","light")}})();(function(){try{var a=JSON.parse(localStorage.getItem("a11y")||"{}"),d=document.documentElement;if(a.motion)d.dataset.motion="reduce";if(a.readable)d.dataset.readable="true"}catch(e){}})()`,
           }}
         />
         <Meta />
@@ -57,6 +62,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <SiteHeader />
           {children}
           <SiteFooter />
+          <A11yPanel />
         </PageTransitionProvider>
         <ScrollRestoration />
         <Scripts />
@@ -81,46 +87,20 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         : error.statusText || message;
   }
 
-  if (status === 404) {
-    return (
-      <div className="not-found">
-        <div>
-          <h1
-            className="display display-xl"
-            style={{ color: "var(--color-blue)", marginBottom: "1rem" }}
-          >
-            LOST IN SPACE?
-          </h1>
-          <p
-            className="body-lg"
-            style={{ marginBottom: "2rem", maxWidth: "480px", margin: "0 auto 2rem" }}
-          >
-            {message}
-          </p>
-          <Link to="/" className="btn btn-blue">
-            Back to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="not-found">
-      <div>
-        <h1
-          className="display display-lg"
-          style={{ marginBottom: "1rem" }}
-        >
-          {status}
-        </h1>
-        <p className="body-lg" style={{ marginBottom: "2rem" }}>
-          {message}
+    <main className="not-found">
+      <div className="not-found-inner">
+        <p className="code">
+          <span className="c">// error</span> {String(status)}
         </p>
-        <Link to="/" className="btn btn-blue">
-          Back to Home
+        <h1 className="h h-xxl">{status === 404 ? "404" : String(status)}</h1>
+        <p className="body-lg muted">{message}</p>
+        <Link to="/" className="btn">
+          <span className="btn-chev">&gt;&gt;</span>
+          <span className="btn-txt">Back to home</span>
+          <span className="btn-chev btn-chev--end">&gt;&gt;</span>
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

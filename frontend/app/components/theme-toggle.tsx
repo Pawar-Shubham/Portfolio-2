@@ -22,8 +22,9 @@ export function ThemeToggle() {
     <button
       className="theme-toggle"
       onClick={toggle}
-      aria-label={dark ? "Switch to light mode" : "Switch to arcade mode"}
-      title={dark ? "Light mode" : "Arcade mode"}
+      type="button"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
     >
       <svg
         width="18"

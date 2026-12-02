@@ -26,20 +26,33 @@ const ANIM_DUR = 400;
 const ENTER_TOTAL = COLS * STAGGER + ANIM_DUR;
 
 const PAGE_NAMES: Record<string, string> = {
-  "/": "Work",
+  "/": "Home",
+  "/work": "Work",
   "/about": "About",
+  "/stack": "Stack",
+  "/process": "Process",
   "/contact": "Contact",
   "/privacy": "Privacy",
 };
 
 const NAV_ORDER: Record<string, number> = {
   "/": 0,
-  "/about": 1,
-  "/contact": 2,
-  "/privacy": 3,
+  "/work": 1,
+  "/about": 2,
+  "/stack": 3,
+  "/process": 4,
+  "/contact": 5,
+  "/privacy": 6,
 };
 
-function getPageName(path: string): string {
+function splitTarget(to: string) {
+  const [path, hash = ""] = to.split("#");
+  return { path: path || "/", hash };
+}
+
+function getPageName(to: string): string {
+  const { path, hash } = splitTarget(to);
+  if (hash) return hash.charAt(0).toUpperCase() + hash.slice(1);
   if (PAGE_NAMES[path]) return PAGE_NAMES[path];
   if (path.startsWith("/work/")) {
     return path
@@ -52,6 +65,13 @@ function getPageName(path: string): string {
   return "Page";
 }
 
+function scrollToHash(hash: string, smooth: boolean) {
+  const el = hash ? document.getElementById(hash) : null;
+  const behavior: ScrollBehavior = smooth ? "smooth" : "instant";
+  if (el) el.scrollIntoView({ behavior, block: "start" });
+  else if (!hash) window.scrollTo({ top: 0, behavior });
+}
+
 export function PageTransitionProvider({
   children,
 }: {
@@ -59,6 +79,7 @@ export function PageTransitionProvider({
 }) {
   const [phase, setPhase] = useState<"idle" | "enter" | "exit">("idle");
   const [pageName, setPageName] = useState("");
+  const [targetPath, setTargetPath] = useState("");
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
   const navigate = useNavigate();
   const location = useLocation();
@@ -66,27 +87,41 @@ export function PageTransitionProvider({
 
   const navigateWithTransition = useCallback(
     (to: string) => {
-      if (to === location.pathname || phase !== "idle") return;
+      if (phase !== "idle") return;
+      const { path, hash } = splitTarget(to);
+
+      // Same page: just scroll to the section, no curtain.
+      if (path === location.pathname) {
+        if (hash !== location.hash.slice(1)) {
+          navigate(to, { preventScrollReset: true });
+        }
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        scrollToHash(hash, !reduced);
+        return;
+      }
+
       targetRef.current = to;
       setPageName(getPageName(to));
+      setTargetPath(to);
 
-      const fromIdx = NAV_ORDER[location.pathname] ?? 0;
-      const toIdx = NAV_ORDER[to] ?? 0;
+      const order = (p: string) => NAV_ORDER[p] ?? (p.startsWith("/work/") ? 1.5 : 0);
+      const fromIdx = order(location.pathname);
+      const toIdx = order(path);
       setDir(toIdx >= fromIdx ? "ltr" : "rtl");
 
       setPhase("enter");
     },
-    [location.pathname, phase],
+    [location.pathname, location.hash, navigate, phase],
   );
 
   useEffect(() => {
     if (phase === "enter") {
-      const t = setTimeout(() => {
-        navigate(targetRef.current);
+      const t = setTimeout(async () => {
+        // navigate() resolves once the (lazy) route has loaded and rendered.
+        await navigate(targetRef.current);
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setPhase("exit");
-          });
+          scrollToHash(splitTarget(targetRef.current).hash, false);
+          setPhase("exit");
         });
       }, ENTER_TOTAL);
       return () => clearTimeout(t);
@@ -109,8 +144,9 @@ export function PageTransitionProvider({
               style={{ "--col-i": i } as React.CSSProperties}
             />
           ))}
-          <span className="page-curtain-label display display-xl">
-            {pageName}
+          <span className="page-curtain-label">
+            <span className="code">GET {targetPath}</span>
+            <span className="h h-xxl">{pageName}</span>
           </span>
         </div>
       )}

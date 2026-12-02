@@ -15,22 +15,19 @@ export function meta({ matches }: Route.MetaArgs) {
 
 export default function NotFound() {
   return (
-    <main className="not-found">
-      <div>
-        <h1
-          className="display display-xl"
-          style={{ color: "var(--color-blue)", marginBottom: "1rem" }}
-        >
-          LOST IN SPACE?
-        </h1>
-        <p
-          className="body-lg"
-          style={{ marginBottom: "2rem", maxWidth: "480px", margin: "0 auto 2rem" }}
-        >
+    <main className="not-found dot-grid">
+      <div className="not-found-inner">
+        <p className="code">
+          <span className="c">// predict(&quot;this page&quot;)</span> → <span className="k">null</span>
+        </p>
+        <h1 className="h h-xxl">404</h1>
+        <p className="body-lg muted">
           This page doesn&apos;t exist. Maybe it never did.
         </p>
-        <Link to="/" className="btn btn-blue">
-          Back to Home
+        <Link to="/" className="btn">
+          <span className="btn-chev">&gt;&gt;</span>
+          <span className="btn-txt">Back to home</span>
+          <span className="btn-chev btn-chev--end">&gt;&gt;</span>
         </Link>
       </div>
     </main>

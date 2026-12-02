@@ -3,21 +3,23 @@ import { clients } from "@/data/options";
 export function SelectedClients() {
   return (
     <section className="section">
-      <div className="container">
-        <p className="eyebrow" style={{ marginBottom: "1rem" }}>
-          Experience &amp; Affiliations
-        </p>
-        <h2
-          className="display display-sm"
-          style={{ marginBottom: "clamp(2rem, 4vw, 3rem)" }}
-        >
-          Worked With
-        </h2>
-        <ul className="clients-grid">
-          {clients.map((client) => (
-            <li key={client}>{client}</li>
+      <div className="container split">
+        <div className="section-title">
+          <p className="label">[Affiliations]</p>
+          <h2 className="h h-lg">Worked with</h2>
+          <p className="code">
+            <span className="c">// teams, labs and programmes</span>
+          </p>
+        </div>
+        <ol className="index-list">
+          {clients.map((client, i) => (
+            <li key={client} className="index-row">
+              <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="h h-xs">{client}</span>
+              <span className="index-side" />
+            </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

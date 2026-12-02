@@ -5,7 +5,7 @@ import { getSiteOrigin } from "@/lib/site-origin.server";
 export function loader({ request }: Route.LoaderArgs) {
   const origin = getSiteOrigin(request.url);
 
-  const staticPaths = ["/", "/about", "/contact", "/privacy"];
+  const staticPaths = ["/", "/work", "/about", "/stack", "/process", "/contact", "/privacy"];
   const projectPaths = projects.map((p) => `/work/${p.slug}`);
   const allPaths = [...staticPaths, ...projectPaths];
 

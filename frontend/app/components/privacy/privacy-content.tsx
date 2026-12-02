@@ -1,20 +1,14 @@
 export function PrivacyContent() {
   return (
-    <section
-      className="section privacy-content"
-      style={{ paddingTop: "calc(64px + clamp(2rem, 4vw, 4rem))" }}
-    >
-      <div className="container" style={{ maxWidth: "800px" }}>
-        <p className="eyebrow animate-in" style={{ marginBottom: "1rem" }}>
-          Legal
+    <section className="section page-top">
+      <div className="container container-narrow prose">
+        <p className="code animate-in">
+          <span className="c">// legal</span> privacy.md
         </p>
-        <h1
-          className="display display-md animate-in animate-delay-1"
-          style={{ marginBottom: "0.5rem" }}
-        >
-          Privacy Policy
+        <h1 className="h h-xl animate-in animate-delay-1" style={{ margin: "1rem 0 0.75rem" }}>
+          Privacy policy
         </h1>
-        <p className="body-sm animate-in animate-delay-2" style={{ color: "var(--color-muted)", marginBottom: "3rem" }}>
+        <p className="code animate-in animate-delay-2" style={{ marginBottom: "2rem" }}>
           Version 2026-10 &middot; Last updated October 2026
         </p>
 
@@ -25,7 +19,6 @@ export function PrivacyContent() {
           For privacy-related inquiries, contact me at{" "}
           <a
             href="mailto:pawar.shubham.live@gmail.com"
-            style={{ color: "var(--color-blue)" }}
           >
             pawar.shubham.live@gmail.com
           </a>
@@ -84,7 +77,6 @@ export function PrivacyContent() {
           To exercise any of these rights, email me at{" "}
           <a
             href="mailto:pawar.shubham.live@gmail.com"
-            style={{ color: "var(--color-blue)" }}
           >
             pawar.shubham.live@gmail.com
           </a>

@@ -54,30 +54,11 @@ export async function action({ request }: Route.ActionArgs) {
 
 export default function Contact() {
   return (
-    <main
-      className="section"
-      style={{ paddingTop: "calc(64px + clamp(2rem, 4vw, 4rem))" }}
-    >
-      <div className="container">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "clamp(3rem, 6vw, 6rem)",
-            alignItems: "flex-start",
-          }}
-        >
-          <ContactIntro />
-          <InquiryForm />
-        </div>
+    <main className="section page-top dot-grid">
+      <div className="container contact-grid">
+        <ContactIntro />
+        <InquiryForm />
       </div>
-      <style>{`
-        @media (max-width: 767px) {
-          main .container > div {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </main>
   );
 }

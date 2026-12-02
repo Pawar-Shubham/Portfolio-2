@@ -1,113 +1,99 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router";
+import { useState, useMemo, useEffect } from "react";
 import { projects } from "@/data/projects";
+import { IconFrame } from "@/components/pixel-icon";
+import { TLink, Chev } from "@/components/t-link";
+import { Arrows } from "@/components/arrows";
+import { useRail } from "@/components/use-rail";
 
-const allCategories = Array.from(
-  new Set(projects.flatMap((p) => p.categories)),
-);
+const allCategories = Array.from(new Set(projects.flatMap((p) => p.categories)));
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function PortfolioGrid() {
   const [filter, setFilter] = useState<string>("All");
 
   const filtered = useMemo(
-    () =>
-      filter === "All"
-        ? projects
-        : projects.filter((p) => p.categories.includes(filter)),
+    () => (filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter))),
     [filter],
   );
+  const rail = useRail<HTMLUListElement>(filtered.length);
+
+  // Back to the first card whenever the filter changes.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    rail.reset();
+  }, [filter]);
+
+  const count = (cat: string) =>
+    cat === "All" ? projects.length : projects.filter((p) => p.categories.includes(cat)).length;
 
   return (
-    <section className="section">
+    <section id="work" className="section">
       <div className="container">
-        <p className="eyebrow" style={{ marginBottom: "1rem" }}>
-          Selected Projects
-        </p>
-        <h2
-          className="display display-sm"
-          style={{ marginBottom: "2rem" }}
-        >
-          Recent Work
-        </h2>
+        <div className="section-head">
+          <div className="section-title">
+            <IconFrame name="layers" />
+            <p className="label">[Selected work]</p>
+            <h2 className="h h-xl">Shipped systems</h2>
+          </div>
+          <div className="rail-controls">
+            <p className="code" aria-live="polite">
+              <span className="accent">{pad(Math.min(rail.index + 1, filtered.length))}</span>
+              <span className="c"> / {pad(filtered.length)}</span>
+            </p>
+            <Arrows
+              label="Scroll projects"
+              onPrev={rail.prev}
+              onNext={rail.next}
+              prevDisabled={rail.atStart}
+              nextDisabled={rail.atEnd}
+            />
+          </div>
+        </div>
 
-        <div className="filter-bar">
-          <button
-            className={`filter-btn${filter === "All" ? " active" : ""}`}
-            onClick={() => setFilter("All")}
-          >
-            All
-          </button>
-          {allCategories.map((cat) => (
+        <div className="filter-bar label" role="group" aria-label="Filter projects">
+          {["All", ...allCategories].map((cat) => (
             <button
               key={cat}
-              className={`filter-btn${filter === cat ? " active" : ""}`}
+              type="button"
+              className="filter-btn"
+              aria-pressed={filter === cat}
               onClick={() => setFilter(cat)}
             >
               {cat}
+              <sup>{count(cat)}</sup>
             </button>
           ))}
         </div>
 
-        <div className="portfolio-grid">
+        <ul className="rail" ref={rail.ref} aria-label="Projects">
           {filtered.map((project) => (
-            <Link
-              key={project.slug}
-              to={`/work/${project.slug}`}
-              className="card"
-              style={{ textDecoration: "none" }}
-            >
-              <img
-                src={project.image}
-                alt={project.alt}
-                className="card-image"
-                loading="lazy"
-              />
-              <div className="card-body">
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-start",
-                    marginBottom: "0.75rem",
-                  }}
-                >
+            <li key={project.slug} className="rail-item">
+              <TLink to={`/work/${project.slug}`} className="project-card">
+                <div className="project-media">
+                  <img src={project.image} alt={project.alt} loading="lazy" />
+                  <span className="tag-chip">{project.categories[0]}</span>
+                </div>
+                <div className="project-row">
                   <div>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontWeight: 800,
-                        fontSize: "22px",
-                        textTransform: "uppercase",
-                        lineHeight: 1.1,
-                        marginBottom: "0.25rem",
-                      }}
-                    >
-                      {project.name}
-                    </h3>
-                    <p className="eyebrow" style={{ color: "var(--color-muted)" }}>
-                      {project.industry}
+                    <h3 className="h h-sm project-name">{project.name}</h3>
+                    <p className="project-meta">
+                      {project.industry} · {project.year}
                     </p>
                   </div>
-                  <span className="hover-arrow" aria-hidden="true">
-                    &rarr;
+                  <span className="btn btn-sm" aria-hidden="true">
+                    <Chev>View</Chev>
                   </span>
                 </div>
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.375rem",
-                  }}
-                >
-                  {project.categories.map((cat) => (
-                    <span key={cat} className="tag">
-                      {cat}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Link>
+                <p className="project-headline">{project.headline}</p>
+              </TLink>
+            </li>
           ))}
+        </ul>
+
+        <div className="rail-foot">
+          <TLink to="/work" className="btn btn-solid">
+            <span className="roll">View all projects</span>
+          </TLink>
         </div>
       </div>
     </section>
