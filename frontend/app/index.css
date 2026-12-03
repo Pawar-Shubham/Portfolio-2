@@ -971,9 +971,12 @@ ol {
 }
 
 /* ---------- Neural network ---------- */
+/* The bottom strip of .hero-net is kept free for the predict() readout,
+   so the layer labels under the hidden layers never run into it. */
 .nn {
+  --readout-h: 2.75rem;
   position: relative;
-  height: 100%;
+  height: calc(100% - var(--readout-h));
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1087,7 +1090,7 @@ ol {
 
 .nn-readout {
   position: absolute;
-  bottom: 0.25rem;
+  top: calc(100% + 1.25rem);
   left: 50%;
   translate: -50% 0;
   white-space: nowrap;
