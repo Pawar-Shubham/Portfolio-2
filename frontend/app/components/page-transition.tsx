@@ -24,6 +24,8 @@ const COLS = 7;
 const STAGGER = 60;
 const ANIM_DUR = 400;
 const ENTER_TOTAL = COLS * STAGGER + ANIM_DUR;
+// The reveal after the page name takes 62.5% of the time (see .page-curtain-col--exit).
+const EXIT_TOTAL = ENTER_TOTAL * 0.625;
 
 const PAGE_NAMES: Record<string, string> = {
   "/": "Home",
@@ -127,7 +129,7 @@ export function PageTransitionProvider({
       return () => clearTimeout(t);
     }
     if (phase === "exit") {
-      const t = setTimeout(() => setPhase("idle"), ENTER_TOTAL);
+      const t = setTimeout(() => setPhase("idle"), EXIT_TOTAL);
       return () => clearTimeout(t);
     }
   }, [phase, navigate]);
@@ -136,7 +138,7 @@ export function PageTransitionProvider({
     <TransitionContext.Provider value={{ navigateWithTransition }}>
       {children}
       {phase !== "idle" && (
-        <div className={`page-curtain page-curtain--${dir}`} aria-hidden>
+        <div className={`page-curtain page-curtain--${dir} page-curtain--${phase}`} aria-hidden>
           {Array.from({ length: COLS }, (_, i) => (
             <div
               key={i}

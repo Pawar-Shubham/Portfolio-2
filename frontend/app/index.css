@@ -1978,6 +1978,19 @@ ol {
   animation-delay: calc((6 - var(--col-i)) * 60ms);
 }
 
+/* The reveal takes 62.5% of the time of the cover. Keep in sync with EXIT_TOTAL in page-transition.tsx. */
+.page-curtain .page-curtain-col--exit {
+  animation-duration: 250ms;
+}
+
+.page-curtain--ltr .page-curtain-col--exit {
+  animation-delay: calc(var(--col-i) * 37.5ms);
+}
+
+.page-curtain--rtl .page-curtain-col--exit {
+  animation-delay: calc((6 - var(--col-i)) * 37.5ms);
+}
+
 @keyframes col-in {
   from {
     transform: translateY(-100%);
@@ -2009,9 +2022,13 @@ ol {
   gap: 1rem;
   color: var(--on-ink);
   opacity: 0;
-  animation:
-    label-in 300ms ease 400ms forwards,
-    label-out 300ms ease 1200ms forwards;
+  animation: label-in 300ms ease 400ms forwards;
+}
+
+/* Fade the name out as the reveal starts, so it never outlasts the curtain. */
+.page-curtain--exit .page-curtain-label {
+  opacity: 1;
+  animation: label-out 250ms ease forwards;
 }
 
 .page-curtain-label .code {
