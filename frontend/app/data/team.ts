@@ -1,3 +1,5 @@
+/* Profile, experience, education and skills. Follows resume v15. */
+
 export interface Experience {
   company: string;
   role: string;
@@ -10,15 +12,15 @@ export interface Experience {
 
 export const profile = {
   name: "Shubham Pawar",
-  role: "AI Engineer",
-  tagline: "LLM Applications | Computer Vision | Machine Learning | Document AI",
-  bio: "AI Engineer with experience building and deploying production-oriented LLM applications, document-intelligence pipelines, RAG systems, computer-vision workflows, and AI-enabled business tools. Hands-on with Python, FastAPI, multimodal LLM APIs, OCR, vector retrieval, and containerised deployment. Published researcher in AI-based adaptive traffic control.",
+  role: "AI/ML Engineer",
+  tagline: "Generative AI | Applied AI | Backend Engineering",
+  bio: "AI/ML engineer with 2 years of experience designing and deploying LLM applications, RAG and MCP systems, computer vision and document AI. I've cut inference latency by 90% and reached 94–97% extraction accuracy on production Python, FastAPI, PostgreSQL, Docker, Kubernetes and AWS stacks. Primary author of Springer-published research on AI traffic control.",
   location: "Ahmedabad, India",
   email: "pawar.shubham.live@gmail.com",
   portfolio: "pawar-shubham.github.io/Portfolio",
   linkedin: "linkedin.com/in/pawar-shubham-live",
-  image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&sat=-100",
-  alt: "Portrait of Shubham Pawar in grayscale",
+  image: "/profile.jpg",
+  alt: "Portrait of Shubham Pawar",
 };
 
 export const experience: Experience[] = [
@@ -29,12 +31,29 @@ export const experience: Experience[] = [
     period: "Apr 2025 – Present",
     current: true,
     description:
-      "Building AI-powered web products end-to-end. Document intelligence pipelines with 93–97% accuracy, legislative data integration across 6 government APIs, RAG workflows, and computer vision systems — all containerised on AWS.",
+      "Computer vision, document AI, RAG code generation and multi-tenant SaaS backends across Margentra, Pump Gym, VibesCoded and Chain Reach: 90% lower pose estimation latency, 94–97% field-level extraction accuracy, and shared auth, CI/CD and monitoring.",
     highlights: [
-      "Build AI-powered web products with Python, FastAPI, React/Next.js, PostgreSQL, Docker, AWS, and LLMs",
-      "93–97% field-level extraction accuracy across 7–10 document types",
-      "Integrated 6 government data sources into legislative-intelligence pipelines",
-      "Built RAG workflows with FAISS vector retrieval and semantic search",
+      "Reduced real-time pose estimation latency by 90% (1,000 ms to 100 ms per frame)",
+      "94–97% field-level accuracy across 7–10 document types with LLM extraction and arithmetic checks",
+      "Repository-aware RAG code generation with two-stage retrieval over FAISS",
+      "Multi-tenant AI SaaS with inventory extraction, recipe generation, pricing analysis and product matching",
+      "JWT, OAuth2/PKCE and RBAC; CI/CD with Docker, Kubernetes and rollbacks; monitoring and alerting",
+    ],
+  },
+  {
+    company: "Vital Ventures",
+    role: "Full Stack AI Engineer",
+    location: "California, USA",
+    period: "Feb 2026 – Present",
+    current: true,
+    description:
+      "Part of Persist Ventures. Government intelligence, procurement automation and AI product backends across VoteImpact, ImpactLine, ImpactLine Bid, Dream Weaving and Polylever, including an agentic corruption risk pipeline in LangGraph and a 10-tool MCP server.",
+    highlights: [
+      "Pipelines ingesting 1,000–10,000 federal and state bills from 6 government sources",
+      "Agentic corruption risk pipeline in LangGraph and LangChain with deterministic scoring",
+      "Vision-based PDF form automation at 97% content retrieval and 95–97% field placement accuracy",
+      "10-tool MCP server integrating Claude and OpenAI Codex",
+      "Toxicity and grooming detection on 3 self-hosted Hugging Face models",
     ],
   },
   {
@@ -43,11 +62,11 @@ export const experience: Experience[] = [
     location: "Ontario, Canada",
     period: "Nov 2024 – Dec 2024",
     description:
-      "PCB defect detection using ResNet and embedding-based analysis. Built AI-powered voice-calling workflows with LLM-driven dialogue, and supported Docker/Kubernetes deployment pipelines.",
+      "Built a deep learning PCB defect detector with transfer learning, pretrained ResNet features and embedding similarity, and an AI voice calling agent combining speech-to-text, LLM dialogue with memory and text-to-speech, tested on live calls and deployed with Docker and Kubernetes.",
     highlights: [
-      "PCB defect detection using ResNet and embedding-based analysis",
-      "AI-powered voice-calling workflow with LLM-driven dialogue",
-      "Docker, Kubernetes, CI/CD pipeline deployment",
+      "PCB defect detector using transfer learning, pretrained ResNet features and embedding similarity",
+      "AI voice calling agent with speech-to-text, LLM dialogue with memory and text-to-speech on Flask",
+      "Validated on live phone calls and deployed with Docker, Kubernetes and CI/CD",
     ],
   },
   {
@@ -56,11 +75,8 @@ export const experience: Experience[] = [
     location: "Gujarat, India",
     period: "May 2021 – Jun 2021",
     description:
-      "Developed backend REST APIs and wrote 26–30 automated unit test cases using Python's unittest framework to validate API behaviour and application logic.",
-    highlights: [
-      "Backend REST API development",
-      "Automated unit testing with Python unittest",
-    ],
+      "Developed Python REST APIs and wrote unittest test cases validating API behaviour and application logic.",
+    highlights: ["Python REST APIs", "Automated unit tests with unittest"],
   },
 ];
 
@@ -74,7 +90,7 @@ export const education = [
   },
   {
     degree: "Diploma in Computer Engineering",
-    institution: "Government Polytechnic – Ahmedabad",
+    institution: "Government Polytechnic, Ahmedabad",
     location: "Ahmedabad, India",
     period: "2019 – 2022",
     grade: "CGPA: 9.2",
@@ -82,17 +98,20 @@ export const education = [
 ];
 
 export const achievements = [
-  "Research published in Springer journal on AI-driven dynamic traffic control",
-  "Secured ₹90,000 in project funding from KSV SSIP Cell",
-  "1st Place at Project Expo 2022, Government Polytechnic Ahmedabad",
+  "Primary author of a Springer-published paper on AI traffic control and emergency vehicle priority",
+  "Secured ₹1,00,000 from the KSV SSIP Cell for the Dynamic Traffic Control System",
+  "1st Place at Project Expo 2022, Government Polytechnic, Ahmedabad",
 ];
 
 export const techStack = {
-  "Programming": "Python, JavaScript, TypeScript, SQL",
-  "LLMs & Retrieval": "OpenAI, Anthropic, Gemini, RAG, LangChain, LangGraph, MCP",
-  "Computer Vision": "OpenCV, YOLO, MediaPipe, PaddleOCR, OpenAI Vision",
-  "Machine Learning": "PyTorch, TensorFlow, scikit-learn, FAISS, Pinecone",
-  "Backend & Data": "FastAPI, Flask, PostgreSQL, SQLAlchemy, Redis, WebSockets",
-  "Frontend": "React, Next.js, React Native, HTML, CSS",
-  "Cloud & DevOps": "AWS, Docker, Kubernetes, GitHub Actions, Nginx",
+  "AI/ML & GenAI":
+    "OpenAI, Anthropic Claude, Google Gemini, Hugging Face Transformers, BERT, PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Quantization",
+  "RAG & LLM Engineering":
+    "RAG, AI Agents, LangChain, LangGraph, MCP, FAISS, Pinecone, Embeddings, Semantic Search, Structured Outputs, Pydantic, Prompt Security",
+  "Computer Vision & Document AI": "OpenCV, MediaPipe, YOLO, PaddleOCR, OpenAI Vision, Pose Estimation, Object Detection",
+  "Backend & Data":
+    "Python, SQL, FastAPI, Flask, REST APIs, WebSockets, SSE, WebRTC, PostgreSQL, SQLAlchemy, Alembic, Redis",
+  "Frontend": "JavaScript, TypeScript, React, Next.js, React Native, TanStack Query, Tailwind CSS",
+  "Cloud & DevOps": "AWS (EC2, S3), Docker, Kubernetes, Argo CD, GitHub Actions, CI/CD, Nginx, Cloudflare",
+  "Security & IoT": "JWT, OAuth 2.0, PKCE, RBAC, Raspberry Pi, ESP32, ESP8266, MicroPython",
 };

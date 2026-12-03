@@ -14,21 +14,27 @@ export interface LabEntry {
 export const lab: LabEntry[] = [
   {
     slug: "dynamic-traffic-control",
-    title: "Adaptive traffic control",
-    tools: "TensorFlow, Raspberry Pi, ESP32",
-    note: "Vehicle recognition from live cameras drives signal timing, with instant priority for emergency vehicles. Published in Springer and funded with ₹90,000 by the KSV SSIP Cell.",
+    title: "Dynamic Traffic Control",
+    tools: "TensorFlow, OpenCV, Raspberry Pi, ESP32",
+    note: "Live camera feeds drive adaptive signal timing, with priority for emergency vehicles. Springer-published with me as primary author, and funded with ₹1,00,000 by the KSV SSIP Cell.",
   },
   {
     slug: "skychords",
     title: "SkyChords",
-    tools: "PyTorch, Flask, React Native",
-    note: "A melody generator that follows chord progressions and rhythm, streaming MIDI to a mobile app for playback.",
+    tools: "TensorFlow, Flask, React Native",
+    note: "An AI music generator that writes melodies as MIDI and streams the audio to a mobile app. 90–94% of its melodies followed music theory.",
   },
   {
-    slug: "computer-vision-suite",
-    title: "Vision Suite",
-    tools: "YOLOv8, MediaPipe, OpenCV",
-    note: "Detection, tracking, pose estimation and exercise feedback in one real-time pipeline, INT8-quantised for 10–15% faster inference.",
+    slug: "vehicle-counting",
+    title: "Vehicle Counting",
+    tools: "YOLOv8, Ultralytics, OpenCV",
+    note: "Counts vehicles and estimates their speed from video with YOLOv8 detection and centroid tracking, calibrated from the frame rate and a reference distance.",
+  },
+  {
+    slug: "phishy",
+    title: "Phishy",
+    tools: "scikit-learn, Pandas",
+    note: "Phishing website detection with Random Forest and Decision Tree classifiers, at 92% accuracy.",
   },
 ];
 
@@ -65,6 +71,6 @@ export interface Zone {
 
 export const zones: Zone[] = [
   { city: "Ahmedabad", region: "India", tz: "Asia/Kolkata", role: "based", note: "Home base" },
-  { city: "California", region: "USA", tz: "America/Los_Angeles", role: "remote", note: "Persist Ventures" },
+  { city: "California", region: "USA", tz: "America/Los_Angeles", role: "remote", note: "Persist Ventures and Vital Ventures" },
   { city: "Ontario", region: "Canada", tz: "America/Toronto", role: "remote", note: "CloudSpikes" },
 ];

@@ -1589,6 +1589,58 @@ ol {
   background: var(--bg-2);
 }
 
+.case-live {
+  margin-top: 0.5rem;
+}
+
+.case-stack-label {
+  margin-top: 1rem;
+}
+
+.case-also {
+  margin-top: 2rem;
+}
+
+.case-also-list {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+}
+
+.case-also-list li {
+  padding-block: 0.35rem;
+}
+
+.case-also-list li::before {
+  content: "+ ";
+  font-family: var(--font-mono);
+  color: var(--red);
+}
+
+/* More work: index rows with a title column and a description column. */
+.more-row {
+  grid-template-columns: 3rem minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+}
+
+.more-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+@media (max-width: 767px) {
+  .more-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .more-row > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+
+  .more-row .index-side {
+    text-align: left;
+  }
+}
+
 .next-project {
   display: flex;
   justify-content: space-between;

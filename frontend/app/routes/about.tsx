@@ -11,7 +11,7 @@ export function meta({ matches }: Route.MetaArgs) {
   const { meta: m, links } = seo({
     title: "About — Shubham Pawar",
     description:
-      "AI Engineer with experience in LLM applications, computer vision, document intelligence, and RAG systems. Published researcher and competition winner.",
+      "AI/ML engineer with 2 years of experience in LLM applications, RAG and MCP systems, computer vision and document AI, at Persist Ventures and Vital Ventures. Springer-published researcher.",
     url: `${origin}/about`,
   });
   return [

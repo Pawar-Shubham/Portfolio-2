@@ -32,7 +32,7 @@ export function LabSection() {
         <div className="lab-grid" aria-roledescription="carousel" aria-label="Lab projects">
           <dl className="lab-spec">
             <dt>Year</dt>
-            <dd>{project.year}</dd>
+            <dd>{project.year ?? "—"}</dd>
             <dt>Title</dt>
             <dd>{entry.title}</dd>
             <dt>Tools</dt>

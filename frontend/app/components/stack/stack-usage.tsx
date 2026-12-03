@@ -5,7 +5,7 @@ import { TLink } from "@/components/t-link";
 const split = (items: string) => items.split(/,\s*(?![^()]*\))/).filter(Boolean);
 
 const haystack = (p: (typeof projects)[number]) =>
-  [p.description, p.idea, p.challenge, ...p.deliverables].join(" ").toLowerCase();
+  [p.description, p.idea, p.challenge, ...p.deliverables, ...p.stack].join(" ").toLowerCase();
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const tools = Object.values(techStack).flatMap(split);

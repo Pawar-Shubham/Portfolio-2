@@ -77,7 +77,7 @@ export function PortfolioGrid() {
                   <div>
                     <h3 className="h h-sm project-name">{project.name}</h3>
                     <p className="project-meta">
-                      {project.industry} · {project.year}
+                      {project.industry} · {project.company}
                     </p>
                   </div>
                   <span className="btn btn-sm" aria-hidden="true">

@@ -18,13 +18,14 @@ function ProjectCard({ project }: { project: Project }) {
     <TLink to={`/work/${project.slug}`} className="project-card">
       <div className="project-media">
         <img src={project.image} alt={project.alt} loading="lazy" />
-        <span className="tag-chip">{project.year}</span>
+        <span className="tag-chip">{project.company}</span>
       </div>
       <div className="project-row">
         <div>
           <h3 className="h h-sm project-name">{project.name}</h3>
           <p className="project-meta">
-            {project.industry} · {project.categories.join(" · ")}
+            {project.industry}
+            {project.year ? ` · ${project.year}` : ""} · {project.role}
           </p>
         </div>
         <span className="btn btn-sm" aria-hidden="true">

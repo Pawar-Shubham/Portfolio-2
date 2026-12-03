@@ -24,10 +24,25 @@ export function CaseStudyContent({ project, nextProject }: Props) {
               <p className="body-lg animate-in animate-delay-2" style={{ maxWidth: "44rem", color: "var(--ink-2)" }}>
                 {project.headline}
               </p>
+              {project.url && (
+                <p className="case-live animate-in animate-delay-3">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+                    <span className="roll">Visit {new URL(project.url).hostname.replace(/^www\./, "")} ↗</span>
+                  </a>
+                </p>
+              )}
             </div>
             <dl className="spec animate-in animate-delay-3">
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
+              <dt>Built at</dt>
+              <dd>{project.company}</dd>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+              {project.year && (
+                <>
+                  <dt>Year</dt>
+                  <dd>{project.year}</dd>
+                </>
+              )}
               <dt>Industry</dt>
               <dd>{project.industry}</dd>
               <dt>Fields</dt>
@@ -62,17 +77,41 @@ export function CaseStudyContent({ project, nextProject }: Props) {
         <div className="container split">
           <div className="section-title">
             <p className="label">[Deliverables]</p>
-            <h2 className="h h-lg">What shipped</h2>
+            <h2 className="h h-lg">What I built</h2>
+            <p className="label case-stack-label">[Stack]</p>
+            <ul className="chips" aria-label="Stack">
+              {project.stack.map((t) => (
+                <li key={t} className="chip-tag">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ol className="index-list">
-            {project.deliverables.map((d, i) => (
-              <li key={d} className="index-row">
-                <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="h h-xs">{d}</span>
-                <span className="index-side" />
-              </li>
-            ))}
-          </ol>
+          <div>
+            <ol className="index-list">
+              {project.deliverables.map((d, i) => (
+                <li key={d} className="index-row">
+                  <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="body" style={{ color: "var(--ink-2)" }}>
+                    {d}
+                  </span>
+                  <span className="index-side" />
+                </li>
+              ))}
+            </ol>
+            {project.alsoBuilt && (
+              <div className="case-also">
+                <p className="code">
+                  <span className="c">// also built</span>
+                </p>
+                <ul className="case-also-list body-sm">
+                  {project.alsoBuilt.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

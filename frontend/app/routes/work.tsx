@@ -4,6 +4,7 @@ import { projects } from "@/data/projects";
 import { PageHero } from "@/components/page-hero";
 import { WorkGroups, workGroups } from "@/components/work/work-groups";
 import { LabSection } from "@/components/home/lab-section";
+import { MoreWork } from "@/components/work/more-work";
 import { ExperienceSection } from "@/components/about/experience-section";
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -12,7 +13,7 @@ export function meta({ matches }: Route.MetaArgs) {
   const { meta: m, links } = seo({
     title: "Work — Shubham Pawar",
     description:
-      "Case studies in document intelligence, LLM applications, computer vision and machine learning, plus lab projects and career history.",
+      "Case studies from Persist Ventures and Vital Ventures in document AI, LLM applications, computer vision and machine learning, plus platform work, lab projects and career history.",
     url: `${origin}/work`,
   });
   return [...m, ...links.map((l) => ({ tagName: "link" as const, ...l }))];
@@ -32,11 +33,13 @@ export default function Work() {
         lede="Systems I've taken from prototype to production, grouped by the field they live in."
         jumps={[
           ...workGroups.map((g) => ({ id: g.id, label: g.name })),
+          { id: "more", label: "More" },
           { id: "lab", label: "Lab" },
           { id: "experience", label: "Career" },
         ]}
       />
       <WorkGroups />
+      <MoreWork />
       <LabSection />
       <ExperienceSection />
     </main>
