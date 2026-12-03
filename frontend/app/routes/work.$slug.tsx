@@ -18,11 +18,13 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
   const { project } = loaderData;
   const origin =
     (matches[0]?.loaderData as { origin?: string } | undefined)?.origin || "";
+  // Social cards need an absolute image URL; local images live under /projects.
+  const image = project.image.startsWith("/") ? `${origin}${project.image}` : project.image;
   const { meta: m, links } = seo({
     title: `${project.name} — Shubham Pawar`,
     description: project.headline,
     url: `${origin}/work/${project.slug}`,
-    image: project.image,
+    image,
     type: "article",
   });
   return [
@@ -33,7 +35,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
         "@type": "CreativeWork",
         name: project.name,
         description: project.headline,
-        image: project.image,
+        image,
         ...(project.year ? { dateCreated: String(project.year) } : {}),
         ...(project.url ? { url: project.url } : {}),
         author: { "@type": "Person", name: "Shubham Pawar" },

@@ -29,8 +29,6 @@ export interface Project {
   url?: string;
 }
 
-const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=800&h=600&fit=crop`;
-
 export const projects: Project[] = [
   {
     slug: "margentra",
@@ -39,8 +37,8 @@ export const projects: Project[] = [
     description:
       "An AI restaurant intelligence SaaS that turns receipts, invoices, menus and payroll documents into inventory, recipe costing and profit data. As primary contributor I built the document pipeline, the AI workflows and much of the multi-tenant backend.",
     categories: ["Document AI", "Computer Vision", "LLM Applications"],
-    image: img("1414235077428-338989a2e8c0"),
-    alt: "Plated dishes and wine glasses on a restaurant table",
+    image: "/projects/margentra.webp",
+    alt: "Margentra share card: \"Know Your P&L Before Service Ends\" beside the restaurant dashboard",
     year: 2025,
     company: "Persist Ventures",
     url: "https://margentra.com/",
@@ -72,8 +70,8 @@ export const projects: Project[] = [
     description:
       "An AI legislative intelligence platform that tracks US federal and state legislation and explains each bill. As a major backend contributor I built the ingestion pipelines, bilingual bill summaries and an agentic corruption risk pipeline in LangGraph.",
     categories: ["LLM Applications", "Full Stack AI"],
-    image: img("1529107386315-e1a2ed48a620"),
-    alt: "A packed legislative chamber seen from the public gallery",
+    image: "/projects/voteimpact.webp",
+    alt: "VoteImpact banner: \"Understand legislation. See how it affects you\" with the Capitol dome",
     year: 2026,
     company: "Vital Ventures",
     url: "https://www.voteimpact.org/",
@@ -108,8 +106,8 @@ export const projects: Project[] = [
     description:
       "Real-time AI fitness and gym management: a live camera tracks posture, reps and sets, while admin tools run several gyms at once. I built the vision pipeline, its optimization and the multi-gym administration.",
     categories: ["Computer Vision", "Machine Learning", "Full Stack AI"],
-    image: img("1534438327276-14e5300c3a48"),
-    alt: "Rows of dumbbells on racks in a bright gym",
+    image: "/projects/pump-gym.webp",
+    alt: "An athlete lifting a kettlebell overhead in a gym, from the Pump Gym homepage",
     year: 2025,
     company: "Persist Ventures",
     url: "https://pumpgym.in/",
@@ -136,8 +134,8 @@ export const projects: Project[] = [
     description:
       "A mentorship platform that connects young people with mentors, with safety controls built for under-18 users. As primary backend author I built real-time chat and video, self-hosted safety models and Gemini planning tools.",
     categories: ["Machine Learning", "Full Stack AI", "LLM Applications"],
-    image: img("1522202176988-66273c2fd55f"),
-    alt: "Three young people talking and laughing around laptops",
+    image: "/projects/dream-weaving.webp",
+    alt: "Dream Weaving banner: \"Where Dreams Become Reality\" over a pastel sky",
     year: 2026,
     company: "Vital Ventures",
     url: "https://www.dreamweaving.org/",
@@ -170,8 +168,8 @@ export const projects: Project[] = [
     description:
       "AI government procurement that helps businesses find government contracts, then prepare and submit bids. As primary backend author I built vision-based PDF form filling with OpenAI Vision and PaddleOCR, an AI submission guide and a 10-tool MCP server.",
     categories: ["Document AI", "LLM Applications"],
-    image: img("1450101499163-c8848c66ca85"),
-    alt: "A hand signing a printed document with a pen",
+    image: "/projects/impactline-bid.webp",
+    alt: "ImpactLine Bid banner: \"Find government contracts your company can win\" above the opportunities dashboard",
     year: 2026,
     company: "Vital Ventures",
     url: "https://bid.impactline.org/",
@@ -203,8 +201,8 @@ export const projects: Project[] = [
     description:
       "An AI application builder that generates apps from natural-language instructions and publishes them for the user. I built the repository-aware RAG code generation, its prompt safeguards and Cloudflare publishing.",
     categories: ["LLM Applications", "Full Stack AI"],
-    image: img("1461749280684-dccba630e2f6"),
-    alt: "Colourful source code on a dark monitor",
+    image: "/projects/vibescoded.webp",
+    alt: "The VibesCoded VC logo on a dark background",
     year: 2025,
     company: "Persist Ventures",
     url: "https://www.vibescoded.com/",
@@ -230,8 +228,8 @@ export const projects: Project[] = [
     description:
       "Federal budget intelligence that turns federal and state government spending into searchable, AI-explained data. As primary backend author I built the Gemini line-item analysis and the economic data enrichment.",
     categories: ["LLM Applications", "Full Stack AI"],
-    image: img("1551288049-bebda4e38f71"),
-    alt: "Charts and metrics on a dark analytics dashboard",
+    image: "/projects/impactline.webp",
+    alt: "ImpactLine banner: \"Explore government spending, revenue, and fiscal data\" with the Capitol",
     year: 2026,
     company: "Vital Ventures",
     url: "https://www.impactline.org/",
@@ -259,8 +257,8 @@ export const projects: Project[] = [
     description:
       "An AI code review GitHub App that reviews code automatically on every push. I built it end to end as sole author: webhooks, the review pipeline, three LLM providers, OAuth and CI/CD.",
     categories: ["LLM Applications", "Full Stack AI"],
-    image: img("1555066931-4365d14bab8c"),
-    alt: "A code editor open on a laptop screen",
+    image: "/projects/polylever.webp",
+    alt: "PolyLever banner: \"AI code reviews for every push\" beside a diff",
     year: 2026,
     company: "Vital Ventures",
     url: "https://www.polylever.com/",
@@ -286,8 +284,8 @@ export const projects: Project[] = [
     description:
       "An influencer marketing platform where brands hire creators to promote products. I built the automated video verification that checks each submission for the required product before payout.",
     categories: ["Computer Vision"],
-    image: img("1586953208448-b95a79798f07"),
-    alt: "A phone on a desk showing a social media feed",
+    image: "/projects/chain-reach.webp",
+    alt: "The Chain Reach campaign dashboard with campaign stats and an ROI chart",
     year: 2025,
     company: "Persist Ventures",
     url: "https://www.chainreach.ai/",
@@ -310,8 +308,8 @@ export const projects: Project[] = [
     description:
       "An adaptive traffic signal system that reads live camera feeds and gives emergency vehicles priority. I was primary author of the Springer-published paper, and the project won ₹1,00,000 in funding from the KSV SSIP Cell.",
     categories: ["Computer Vision", "Machine Learning"],
-    image: img("1449824913935-59a10b8d2000"),
-    alt: "A busy city street between tall office towers",
+    image: "/projects/dynamic-traffic-control.webp",
+    alt: "Top-down diagram of a four-way junction: queued cars held at red while an ambulance, flagged as an emergency, gets a green light",
     year: 2024,
     company: "Academic project",
     role: "Primary author",
@@ -336,8 +334,8 @@ export const projects: Project[] = [
     description:
       "An AI music generator with MIDI melody generation and audio streaming to a mobile app. 90–94% of its generated melodies followed music theory.",
     categories: ["Machine Learning", "Full Stack AI"],
-    image: img("1507838153414-b4b713384a76"),
-    alt: "An open book of printed sheet music",
+    image: "/projects/skychords.webp",
+    alt: "Piano-roll view of a generated melody over a C, Am, F, G chord progression, with a red playhead",
     year: 2024,
     company: "Personal project",
     role: "Sole developer",
@@ -361,8 +359,8 @@ export const projects: Project[] = [
     description:
       "Counts vehicles and estimates their speed from video using YOLOv8 detection and centroid tracking, with speed calibrated from the frame rate and a reference distance.",
     categories: ["Computer Vision"],
-    image: img("1519003722824-194d4455a60c"),
-    alt: "A truck driving along a desert highway",
+    image: "/projects/vehicle-counting.webp",
+    alt: "Three-lane road seen from above, each car in a tracking box labelled with its id and speed, crossing a red counting line",
     company: "Personal project",
     role: "Sole developer",
     industry: "Traffic analytics",
@@ -384,8 +382,8 @@ export const projects: Project[] = [
     description:
       "Phishing website detection with Random Forest and Decision Tree classifiers, reaching 92% accuracy.",
     categories: ["Machine Learning"],
-    image: img("1614064641938-3bbee52942c7"),
-    alt: "A red padlock resting on a backlit keyboard",
+    image: "/projects/phishy.webp",
+    alt: "A suspicious login URL flagged in red, its extracted features feeding a decision tree that ends in phishing",
     company: "Personal project",
     role: "Sole developer",
     industry: "Cybersecurity",
