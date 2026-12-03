@@ -19,4 +19,4 @@ class ProjectInquiry(Base):
     consent = Column(Boolean, nullable=False, default=False)
     privacy_version = Column(String(20), nullable=False)
     website = Column(String(500), nullable=True, default="")
-    created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))

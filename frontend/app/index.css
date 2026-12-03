@@ -1824,6 +1824,11 @@ ol {
   font-size: 0.9rem;
 }
 
+/* Focused by script so screen readers land on it; the red border already marks it. */
+.form-alert:focus {
+  outline: none;
+}
+
 /* ---------- Privacy ---------- */
 .prose h2 {
   font-family: var(--font-display);

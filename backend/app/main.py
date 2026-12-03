@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
-from app.database import init_db, get_db
+from app.database import get_db
 from app.models import ProjectInquiry
 from app.schemas import InquiryCreate, InquiryResponse
 from app.rate_limit import check_rate_limit
@@ -22,12 +22,6 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-async def startup():
-    await init_db()
-    logger.info("Database initialised")
 
 
 @app.get("/health")

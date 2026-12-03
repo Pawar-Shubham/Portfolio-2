@@ -45,13 +45,13 @@ export function loader({ request }: Route.LoaderArgs) {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark")}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){document.documentElement.setAttribute("data-theme","light")}})();(function(){try{var a=JSON.parse(localStorage.getItem("a11y")||"{}"),d=document.documentElement;if(a.motion)d.dataset.motion="reduce";if(a.readable)d.dataset.readable="true"}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();(function(){try{var a=JSON.parse(localStorage.getItem("a11y")||"{}"),d=document.documentElement;if(a.motion)d.dataset.motion="reduce";if(a.readable)d.dataset.readable="true"}catch(e){}})()`,
           }}
         />
         <Meta />

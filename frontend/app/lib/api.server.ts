@@ -1,6 +1,24 @@
 import { logger } from "@/lib/logger.server";
 
-const API_URL = process.env.API_URL || "http://127.0.0.1:8000";
+/**
+ * Base URL of the FastAPI backend, read per call: on Vercel the `backend`
+ * service binding injects BACKEND_URL at runtime only (not at build time).
+ * API_URL and localhost remain for running the two apps by hand.
+ */
+function backendUrl(path: string): URL {
+  const base = process.env.BACKEND_URL || process.env.API_URL || "http://127.0.0.1:8000";
+  // Keep any path the base carries; resolve `path` relative to it.
+  return new URL(path.replace(/^\//, ""), base.endsWith("/") ? base : `${base}/`);
+}
+
+/**
+ * FastAPI's `detail` is a string for errors we raise (e.g. 429) but a list of
+ * objects for validation errors (422); only a string is safe to show.
+ */
+function textDetail(body: unknown): string | undefined {
+  const d = (body as { detail?: unknown } | null)?.detail;
+  return typeof d === "string" ? d : undefined;
+}
 
 interface InquiryPayload {
   name: string;
@@ -25,7 +43,7 @@ export async function submitInquiry(
   clientIp: string,
 ): Promise<SubmitResult> {
   try {
-    const res = await fetch(`${API_URL}/api/inquiries`, {
+    const res = await fetch(backendUrl("/api/inquiries"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -38,7 +56,7 @@ export async function submitInquiry(
       const detail = await res.json().catch(() => ({}));
       return {
         ok: false,
-        error: detail.detail || "Too many requests. Please try again later.",
+        error: textDetail(detail) || "Too many requests. Please try again later.",
       };
     }
 
@@ -47,7 +65,7 @@ export async function submitInquiry(
       logger.error("Backend submission failed", { status: res.status, detail });
       return {
         ok: false,
-        error: detail.detail || "Something went wrong. Please try again or email us directly.",
+        error: textDetail(detail) || "Something went wrong. Please try again or email us directly.",
       };
     }
 

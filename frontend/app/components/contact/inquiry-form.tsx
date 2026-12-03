@@ -1,6 +1,23 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFetcher } from "react-router";
 import { services, budgets, timelines } from "@/data/options";
+
+/** Field order on the page, used to find the first field with an error. */
+const FIELD_ORDER = ["name", "email", "services", "budget", "timeline", "message", "consent"] as const;
+
+/** Bring an error into view (below the fixed header) and move focus to it. */
+function reveal(el: HTMLElement | null) {
+  if (!el) return;
+  const reduced =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.motion === "reduce";
+  const header = document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
+  // Scroll the window ourselves: a smooth element.scrollIntoView() doesn't run
+  // in every Chromium build, while window.scrollTo() does.
+  const top = el.getBoundingClientRect().top + window.scrollY - header - 32;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "instant" : "smooth" });
+  el.focus({ preventScroll: true });
+}
 
 interface FieldErrors {
   name?: string;
@@ -21,6 +38,14 @@ export function InquiryForm() {
   const result = fetcher.data as
     | { ok: boolean; error?: string }
     | undefined;
+  const alertRef = useRef<HTMLDivElement>(null);
+
+  // A server error renders at the top of the form, usually far above the
+  // submit button; take the visitor to it. Each response is a new object, so
+  // the same error twice still scrolls.
+  useEffect(() => {
+    if (result?.error) reveal(alertRef.current);
+  }, [result]);
 
   function validate(form: FormData): FieldErrors {
     const e: FieldErrors = {};
@@ -54,6 +79,9 @@ export function InquiryForm() {
     if (Object.keys(fieldErrors).length > 0) {
       e.preventDefault();
       setErrors(fieldErrors);
+      const first = FIELD_ORDER.find((k) => fieldErrors[k]);
+      const id = first === "services" ? `service-${services[0]}` : first;
+      reveal(id ? document.getElementById(id) : null);
       return;
     }
 
@@ -90,7 +118,9 @@ export function InquiryForm() {
       noValidate
     >
       {result?.error && (
-        <div className="form-alert" role="alert">{result.error}</div>
+        <div className="form-alert" role="alert" ref={alertRef} tabIndex={-1}>
+          {result.error}
+        </div>
       )}
 
       <div className="form-group">
