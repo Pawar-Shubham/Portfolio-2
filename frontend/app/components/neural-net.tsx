@@ -43,6 +43,45 @@ const T_FADE = 450;
 const T_RESOLVE = T_IN + 3 * T_L;
 const T_TOTAL = T_RESOLVE + T_HOLD + T_FADE;
 const T_REDUCED = 4000;
+const T_COUNT = 700;
+
+/**
+ * A probability that reads 0.00 until the prediction lands, counts up to its
+ * value, and counts back down to 0.00 when the prediction clears. Written
+ * straight to the DOM so the count doesn't re-render the network.
+ */
+function Prob({ value, on }: { value: number; on: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useRef(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const from = shown.current;
+    const to = on ? value : 0;
+    const set = (v: number) => {
+      shown.current = v;
+      el.textContent = v.toFixed(2);
+    };
+    if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      set(to);
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / T_COUNT);
+      set(from + (to - from) * (1 - (1 - k) ** 3));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [on, value]);
+  return (
+    <span ref={ref} className="nn-prob">
+      0.00
+    </span>
+  );
+}
 
 interface Sample {
   word: string;
@@ -858,7 +897,7 @@ export function NeuralNet({
             <span className="nn-out-text">
               <span className="nn-out-label">{tab.label}</span>
               <span className="nn-out-p">
-                p={resolved && sample ? sample.probs[i].toFixed(2) : "—"}
+                p=<Prob value={sample?.probs[i] ?? 0} on={resolved && !!sample} />
               </span>
             </span>
           </a>
@@ -868,7 +907,10 @@ export function NeuralNet({
         <span className="k">predict</span>(<span className="s">&quot;{sample?.word}&quot;</span>) →{" "}
         {resolved && sample ? (
           <>
-            {tabs[active]?.to} <span className="c">p={sample.probs[active].toFixed(2)}</span>
+            {tabs[active]?.to}{" "}
+            <span className="c">
+              p=<Prob value={sample.probs[active]} on />
+            </span>
           </>
         ) : (
           <span className="c">…</span>

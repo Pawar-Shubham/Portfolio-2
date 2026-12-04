@@ -1088,6 +1088,11 @@ ol {
   color: var(--red);
 }
 
+/* Probabilities count up and down; fixed-width digits keep them from jittering. */
+.nn-prob {
+  font-variant-numeric: tabular-nums;
+}
+
 .nn-readout {
   position: absolute;
   top: calc(100% + 1.25rem);
